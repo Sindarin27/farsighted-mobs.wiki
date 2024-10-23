@@ -1,0 +1,18 @@
+Farsighted Mobs uses a datapack-based configuration from version 3.0.0 onwards. Configuration is based on *rules*: conditions that are tested for an entity upon spawning and effects that are applied when the conditions match. This page will explain how to create such rules.
+
+Rules are located in the `data/[id]/farsightedmobs_spawn_attributes` folder of your datapack as json objects, similar to recipes or advancements in vanilla. All rule files are structured according to the following format.
+
+### Legend
+- *: If parent field is written, this field is required.
+
+### Format
+- The root tag.
+    - attribute*: The name of the [attribute](https://minecraft.wiki/w/Attribute)this modifier is to act upon.
+    - base: Base value to set for the attribute if the predicate evaluates to true.
+    - modifier: Modifier to add for the attribute if the predicate evaluates to true.
+        - id*: The unique [resource location](https://minecraft.wiki/w/Resource_location) to identify this modifier.
+        - amount*: Amount of change from the modifier.
+        - operation*: Modifier operation. Can be add_value, add_multiplied_base or add_multiplied_total See [Attribute Modifiers](https://minecraft.wiki/w/Attribute#Modifiers) for info.
+    - predicate*: Predicate applied to entity, uses same structure as advancements.
+
+At least one of the fields `base` and `modifier` is required. If neither of these fields is written, the rule will fail to parse. 
