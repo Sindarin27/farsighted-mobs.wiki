@@ -17,3 +17,34 @@ Rules are located in the `data/[id]/farsightedmobs_spawn_attributes` folder of y
     - priority: Priority of the rule as integer value. Lower priority rules are applied first. If a higher priority rule changes the base value or adds a modifier with the same ID as a lower priority rule, it replaces the changes of a rule with lower priority. Defaults to 0.
 
 At least one of the fields `base` and `modifier` is required. If neither of these fields is written, the rule will fail to parse. 
+
+
+### Examples
+```json
+{
+  "predicate": {
+    "type": ["minecraft:creeper"]
+  },
+  "attribute": "minecraft:generic.follow_range",
+  "modifier": {
+    "id": "farsightedmobs:creeperbonus",
+    "amount": 2,
+    "operation": "add_value"
+  }
+}
+```
+Increase the follow range of creepers by 2. 
+
+```json
+{
+  "predicate": {
+    "type_specific": {
+      "type": "farsightedmobs:monster"
+    }
+  },
+  "attribute": "minecraft:generic.follow_range",
+  "base": 32,
+  "priority": -1
+}
+```
+Set the base follow range of monsters to 32, but allow it to be overridden by any rule with priority > -1. 
