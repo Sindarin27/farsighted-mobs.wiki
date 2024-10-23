@@ -38,6 +38,16 @@ These predicates provide additional options for the `condition` field in predica
     - min: The minimum value.
     - max: The maximum value.
 
+`moon_phase`: Succeeds if the [moon phase](https://minecraft.wiki/w/Moon#Phases) matches the value or range provided.
+
+- value*: Value or range of values to test the moon phase against. Moon phases range from 0 to 7, where 0 is a full moon, 1 a waning gibbous, et cetera. Compatibility with mods changing the moon cycle *should* work but has not been tested explicitly. Format is the same as vanilla's value_check's `range` field.
+
+`moon_phase`: Succeeds if the [moon brightness](https://minecraft.wiki/w/Difficulty#Moon_phase) matches the value or range provided.
+
+- value*: Value or range of values to test the moon brightness against. Moon brightness ranges from 0 to 1. Compatibility with mods changing the moon cycle *should* work but has not been tested explicitly. 
+    - min: The minimum value.
+    - max: The maximum value.
+
 ## Example usages
 ```json
 {
