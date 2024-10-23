@@ -53,8 +53,11 @@ Increase the follow range of creepers by 2.
     }
   },
   "attribute": "minecraft:generic.follow_range",
-  "base": 32,
+  "base": {
+    "value": 24,
+    "condition": "greater_than_base"
+  },
   "priority": -1
 }
 ```
-Set the base follow range of monsters to 32, but allow it to be overridden by any rule with priority > -1. 
+Set the base follow range of monsters to 24 if its original base follow range was lower. This value can be overridden by rules with priority > -1, which will take the base value of this rule as the original value when evaluating their base value providers.
