@@ -8,18 +8,28 @@ Rules are located in the `data/[id]/farsightedmobs_spawn_attributes` folder of y
 ### Format
 - The root tag.
     - attribute*: The name of the [attribute](https://minecraft.wiki/w/Attribute) this modifier is to act upon.
-    - base: Base value to set for the attribute if the predicate evaluates to true.
+    - base: [Base value provider](#base-value-provider) to use for the attribute if the predicate evaluates to true.
     - modifier: Modifier to add for the attribute if the predicate evaluates to true.
         - id*: The unique [resource location](https://minecraft.wiki/w/Resource_location) to identify this modifier.
         - amount*: Amount of change from the modifier.
-        - operation*: Modifier operation. Can be add_value, add_multiplied_base or add_multiplied_total See [Attribute Modifiers](https://minecraft.wiki/w/Attribute#Modifiers) for info.
+        - operation*: Modifier operation. Can be `add_value`, `add_multiplied_base` or `add_multiplied_total` See [Attribute Modifiers](https://minecraft.wiki/w/Attribute#Modifiers) for info.
     - predicate*: Predicate applied to entity, uses same structure as advancements.
     - priority: Priority of the rule as integer value. Lower priority rules are applied first. If a higher priority rule changes the base value or adds a modifier with the same ID as a lower priority rule, it replaces the changes of a rule with lower priority. Defaults to 0.
 
 At least one of the fields `base` and `modifier` is required. If neither of these fields is written, the rule will fail to parse. 
 
+### Base value provider
+Base values can be defined as a constant value or as an object.
 
-### Examples
+Using a constant number (double) will always set the base value of the attribute to the provided value.
+
+Or:
+
+- The root tag.
+    - value*: The constant number (double) to set the base value of the attribute to.
+    - condition: Condition for replacing the base value. Can be `always`, `greater_than_base` or `smaller_than_base`. If the condition is `greater_than_base`, the base value of the attribute is only replaced if `value` is bigger than the original base value. If the condition is `smaller_than_base`, the base value of the attribute is only replaced if `value` is smaller than the original base value.
+
+# Examples
 ```json
 {
   "predicate": {
