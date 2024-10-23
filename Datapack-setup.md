@@ -1,0 +1,3 @@
+Farsighted Mobs uses a datapack-based configuration from version 3.0.0 onwards. This allows for much more extensive configuration than a simple configuration file. 
+
+Configuration of the mod is based on *rules*: conditions that are tested for an entity upon spawning and effects that are applied when the conditions match. These rules should be placed in the `data/[id]/farsightedmobs_spawn_attributes folder. Otherwise, the default datapack format should be used.
