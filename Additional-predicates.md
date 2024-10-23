@@ -39,7 +39,7 @@ These predicates provide additional options for the `condition` field in predica
     - max: The maximum value.
 
 ## Example usages
-```
+```json
 {
   "condition": {
     "condition": "farsightedmobs:difficulty",
