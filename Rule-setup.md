@@ -14,5 +14,6 @@ Rules are located in the `data/[id]/farsightedmobs_spawn_attributes` folder of y
         - amount*: Amount of change from the modifier.
         - operation*: Modifier operation. Can be add_value, add_multiplied_base or add_multiplied_total See [Attribute Modifiers](https://minecraft.wiki/w/Attribute#Modifiers) for info.
     - predicate*: Predicate applied to entity, uses same structure as advancements.
+    - priority: Priority of the rule as integer value. Lower priority rules are applied first. If a higher priority rule changes the base value or adds a modifier with the same ID as a lower priority rule, it replaces the changes of a rule with lower priority. Defaults to 0.
 
 At least one of the fields `base` and `modifier` is required. If neither of these fields is written, the rule will fail to parse. 
