@@ -23,13 +23,13 @@ The context supplied to the predicate has access to the entity being spawned. Th
 ### Base value provider
 Base values can be defined as a constant value or as an object.
 
-Using a constant number (double) will always set the base value of the attribute to the provided value.
+A [Number provider](https://minecraft.wiki/w/Loot_table#Number_provider), which will set the base value.
 
 Or:
 
 - The root tag.
-    - value*: The constant number (double) to set the base value of the attribute to.
-    - condition: Condition for replacing the base value. Can be `always`, `greater_than_base` or `smaller_than_base`. If the condition is `greater_than_base`, the base value of the attribute is only replaced if `value` is bigger than the original base value. If the condition is `smaller_than_base`, the base value of the attribute is only replaced if `value` is smaller than the original base value.
+    - value*: A [Number provider](https://minecraft.wiki/w/Loot_table#Number_provider), which will set the base value if the condition matches.
+    - condition: Condition for replacing the base value. Can be `always` (default), `greater_than_base` or `smaller_than_base`. If the condition is `greater_than_base`, the base value of the attribute is only replaced if `value` is bigger than the original base value. If the condition is `smaller_than_base`, the base value of the attribute is only replaced if `value` is smaller than the original base value.
 
 # Examples
 ```json
@@ -88,9 +88,12 @@ Set the base follow range of monsters to 24 if its original base follow range wa
   },
   "attribute": "minecraft:generic.max_health",
   "base": {
-    "value": 4,
+    "value": {
+      "min": 2,
+      "max": 6
+    },
     "condition": "smaller_than_base"
   }
 }
 ```
-Decrease the health of entities spawned before the nearest player got the advancement "Monster Hunter" to 2 hearts at most. Remember that rules are evaluated *upon spawning*, so mobs that spawned before the player got the advancement will stay at 2 hearts even after the player made the advancement and only new mobs will spawn with their usual health.
+Decrease the health of entities spawned before the nearest player got the advancement "Monster Hunter" to a random value between 1 and 3 hearts. Remember that rules are evaluated *upon spawning*, so mobs that spawned before the player got the advancement will stay at 2 hearts even after the player made the advancement and only new mobs will spawn with their usual health.
