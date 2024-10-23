@@ -7,7 +7,7 @@ Rules are located in the `data/[id]/farsightedmobs_spawn_attributes` folder of y
 
 ### Format
 - The root tag.
-    - attribute*: The name of the [attribute](https://minecraft.wiki/w/Attribute)this modifier is to act upon.
+    - attribute*: The name of the [attribute](https://minecraft.wiki/w/Attribute) this modifier is to act upon.
     - base: Base value to set for the attribute if the predicate evaluates to true.
     - modifier: Modifier to add for the attribute if the predicate evaluates to true.
         - id*: The unique [resource location](https://minecraft.wiki/w/Resource_location) to identify this modifier.
