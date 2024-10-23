@@ -93,4 +93,4 @@ Set the base follow range of monsters to 24 if its original base follow range wa
   }
 }
 ```
-Decrease the health of entities spawned before the closest player got the advancement "Monster Hunter" to 2 hearts at most. Remember that rules are evaluated *upon spawning*, so mobs that spawned before the player got the advancement will stay at 2 hearts even after the player made the advancement and only new mobs will spawn with their usual health.
+Decrease the health of entities spawned before the nearest player got the advancement "Monster Hunter" to 2 hearts at most. Remember that rules are evaluated *upon spawning*, so mobs that spawned before the player got the advancement will stay at 2 hearts even after the player made the advancement and only new mobs will spawn with their usual health.
